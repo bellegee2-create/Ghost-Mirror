@@ -15,7 +15,7 @@ function getAssistantEls() {
     let container = humanEls[0].parentElement;
     for (let i = 0; i < 10; i++) {
       if (!container) break;
-      const fontClaude = Array.from(container.querySelectorAll('[class*="font-claude"]'));
+      const fontClaude = Array.from(container.querySelectorAll('[data-testid="assistant-message"]'));
       const userMsgs = Array.from(container.querySelectorAll('[data-testid="user-message"]'));
       if (fontClaude.length > 0 && userMsgs.length > 0) {
         assistantEls = fontClaude.filter(el => !fontClaude.some(other => other !== el && other.contains(el)));
@@ -129,7 +129,7 @@ const observer = new MutationObserver(() => {
 });
 
 function startObserver() {
-  const target = document.querySelector('main') || document.body;
+  const target = document.body;
   observer.observe(target, { childList: true, subtree: true, characterData: true });
   messageCache = extractMessages();
 }
